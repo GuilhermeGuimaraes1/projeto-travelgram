@@ -25,3 +25,20 @@
   --text-md: normal 14px/170% var(--font-familly);
   --text-sm: normal 12px/170% var(--font-familly);
 }
+
+body{
+  font: var(--text);
+  color: var(--text-color-secondary);
+  background-color: var(--background-color);
+}
+
+a{
+  text-decoration: none;
+  color: inherit;
+}
+
+a:hover{
+  color: var(--brand-color);
+  text-decoration: underline;
+
+}
