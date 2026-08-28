@@ -17,4 +17,11 @@
   /*Text*/
   --text-color-primary: #313131;
   --text-color-secondary: #6C6C6C;
+
+  /*Fonts*/
+  --font-familly: "Poppins", sans-serif;
+  --text-lg: bold 32px/125% var(--font-familly);
+  --text:  normal 16px/150% var(--font-familly);
+  --text-md: normal 14px/170% var(--font-familly);
+  --text-sm: normal 12px/170% var(--font-familly);
 }
