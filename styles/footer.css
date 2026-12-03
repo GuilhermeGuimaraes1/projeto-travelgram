@@ -1,10 +1,33 @@
 footer {
   display: flex;
-  gap: 24px;
-  padding-block: 24px;
+  /* wrap: permite que os itens quebrem para a linha de baixo */
+  flex-wrap: wrap;
+  /* Centraliza os itens na horizontal */
+  justify-content: center;
+  /* 16px entre as linhas e entre os dois links */
+  gap: 16px;
+  padding-block: 16px;
   font: 14px/150% var(--font-familly);
 }
 
 footer span:nth-child(1){
-  margin-right: auto;
+  /* 100% de largura: o copyright ocupa a linha inteira e
+     empurra os links para a linha de baixo */
+  flex-basis: 100%;
+  text-align: center;
+}
+
+@media (min-width: 768px) {
+  footer {
+    justify-content: flex-start;
+    gap: 24px;
+    padding-block: 24px;
+  }
+
+  footer span:nth-child(1){
+    /* Desfaz os 100% do mobile: o copyright volta a ter só o tamanho do texto */
+    flex-basis: auto;
+    text-align: left;
+    margin-right: auto;
+  }
 }

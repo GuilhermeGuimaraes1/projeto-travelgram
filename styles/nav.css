@@ -4,19 +4,56 @@ nav{
   align-items: center;
 
   line-height: 0;
-  /*Com essa propriedade você da o padding top e bottom*/
-  padding-block: 20px;
+  /* Com essa propriedade você da o padding top e bottom */
+  /* 16px em cima + 40px da foto + 16px embaixo = 72px  */
+  padding-block: 16px;
 }
 
 nav ul{
   list-style: none;
   display: flex;
   align-items: center;
-  padding-block: 8px;
-  gap: 24px;
+  /* No mobile a lista não tem padding, senão o nav passaria de 72px */
+  padding-block: 0;
+  /* 16px de distância entre a lupa e a foto */
+  gap: 16px;
 }
 
+/*
+  Esconde os links de texto ("Explorer" e "Minhas viagens").
+  Eles são o 2º e o 3º <li> da lista, por isso o nth-child(2) e (3).
+  No mobile não há espaço para eles (o Figma também os deixa ocultos).
+*/
+nav ul li:nth-child(2),
+nav ul li:nth-child(3){
+  display: none;
+}
+
+/* Foto de perfil do menu (último <li>): 40x40 em todas as telas */
 nav ul li:last-child img{
   width: 40px;
   height: 40px;
+}
+
+@media (min-width: 768px) {
+  /* Volta a mostrar "Explorer" e "Minhas viagens" (o padrão do <li> é display: list-item) */
+  nav ul li:nth-child(2),
+  nav ul li:nth-child(3){
+    display: list-item;
+  }
+
+  /* Mesmo espaçamento entre os itens que o desktop usa */
+  nav ul{
+    gap: 24px;
+  }
+}
+
+@media (min-width: 1024px) {
+  nav{
+    padding-block: 20px;
+  }
+
+  nav ul{
+    padding-block: 8px;
+  }
 }

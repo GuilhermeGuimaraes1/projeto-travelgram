@@ -43,12 +43,29 @@ a:hover{
 
 }
 
+/*
+  MOBILE FIRST: os estilos "soltos" (fora de @media) valem para o celular.
+  As telas maiores vão SOBRESCREVENDO esses valores com @media (min-width).
+
+  Breakpoints usados no projeto:
+  - Base (até 767px)  -> Mobile 
+  - 768px ou mais     -> Tablet
+  - 1024px ou mais    -> Desktop 
+*/
+
 .container{
-  padding-inline: 32px;
+  padding-inline: 16px;
   max-width: 1280px;
   margin-inline: auto;
 }
 
 .bg-surface-color{
   background-color: var(--surface-color);
+}
+
+/* TABLET (768px+): o espaçamento lateral volta a ser 32px, igual ao desktop */
+@media (min-width: 768px) {
+  .container{
+    padding-inline: 32px;
+  }
 }

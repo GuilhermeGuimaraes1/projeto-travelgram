@@ -1,13 +1,49 @@
 main {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 24px;
-  justify-content: center;
-  padding-block: 24px;
+  display: grid;
+  /* 1fr = uma coluna que ocupa todo o espaço livre */
+  grid-template-columns: 1fr;
+  /* 16px entre as fotos e em cima/embaixo da galeria */
+  gap: 16px;
+  padding-block: 16px;
 }
 
 main img {
-  width: 286px;
-  height: 286px;
-  object-fit: conver;
+  /* A foto ocupa a largura da coluna do grid... */
+  width: 100%;
+  /* ...e a altura acompanha a largura (1/1 = sempre quadrada) */
+  height: auto;
+  aspect-ratio: 1 / 1;
+  /* O cover recorta a imagem sem distorcer */
+  object-fit: cover;
+  /* Remove o espacinho que as imagens (inline) deixam embaixo */
+  display: block;
+}
+
+/* ============================================================
+   GALERIA - CELULAR GRANDE / TABLET PEQUENO (640px+)
+   Uma foto por linha ficaria grande demais, então 2 colunas
+   ============================================================ */
+@media (min-width: 640px) {
+  main {
+    /* repeat(2, 1fr) = 2 colunas de tamanhos iguais */
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* ============================================================
+   GALERIA - TABLET (768px+)
+   3 colunas e os espaçamentos do desktop (24px)
+   ============================================================ */
+@media (min-width: 768px) {
+  main {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    padding-block: 24px;
+  }
+}
+
+@media (min-width: 1024px) {
+  main {
+    grid-template-columns: repeat(4, 1fr);
+  }
 }

@@ -5,30 +5,38 @@ header {
 
 header .container{
   display: flex;
-  justify-content: space-between;
-  align-items: center;
+  /* column: um elemento embaixo do outro, em vez de lado a lado */
+  flex-direction: column;
+  /* 32px entre o bloco do perfil e a lista de informações */
+  gap: 32px;
+  /* header tem 32px nas laterais (o .container base tem 16px) */
+  padding-inline: 32px;
 }
 
 #profile {
   display: flex;
-  gap: 32px;
-  
+  /* Foto em cima e texto embaixo */
+  flex-direction: column;
+  /* 16px entre a foto e o nome  */
+  gap: 16px;
 }
 
-/*primeiro nivel da div*/
+/* primeiro nivel da div */
 #profile > div {
   max-width: 384px;
 }
 
 #profile img {
-  width: 176px;
-  height: 176px;
+  /* foto menor, com 120px */
+  width: 120px;
+  height: 120px;
   object-fit: cover;
   border-radius: 50%;
 }
 
 #profile h1 {
-  font: var(--text-lg);
+  /* nome menor (24px), o desktop usa 32px (--text-lg) */
+  font: bold 24px/125% var(--font-familly);
   color: var(--text-color-primary);
   margin-bottom: 8px;
 }
@@ -37,7 +45,8 @@ header .container{
   list-style: none;
   display: flex;
   flex-direction: column;
-  width: 280px;
+  /* max-width em vez de width: em telas muito estreitas a lista não estoura a tela */
+  max-width: 280px;
   gap: 16px;
 }
 
@@ -45,4 +54,43 @@ header .container{
   display: flex;
   align-items: center;
   gap: 8px;
+}
+
+/* ============================================================
+   HEADER - TABLET (768px+)
+   Foto e texto ficam lado a lado (como no desktop),
+   mas a lista de informações continua embaixo, porque
+   foto (176) + texto (384) + lista (280) não cabem em uma linha
+   ============================================================ */
+@media (min-width: 768px) {
+  #profile {
+    /* row: foto ao lado do texto */
+    flex-direction: row;
+    gap: 32px;
+  }
+
+  /* Tamanhos do desktop para a foto e o nome */
+  #profile img {
+    width: 176px;
+    height: 176px;
+  }
+
+  #profile h1 {
+    font: var(--text-lg);
+  }
+}
+
+
+@media (min-width: 1024px) {
+  header .container{
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    /* No desktop o espaço entre os blocos vem do space-between, não do gap */
+    gap: 0;
+  }
+
+  #info {
+    width: 280px;
+  }
 }
