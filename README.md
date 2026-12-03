@@ -58,7 +58,7 @@ Cada arquivo CSS segue a mesma ordem: estilos **mobile** (base), depois `@media 
 
 1. Clone o repositório:
    ```bash
-   git clone <url-do-repositorio>
+   git clone https://github.com/GuilhermeGuimaraes1/projeto-travelgram.git
    ```
 2. Abra o arquivo `index.html` no navegador, ou use a extensão **Live Server** do VS Code.
 
